@@ -1,0 +1,16 @@
+{
+  "name": "devlink-notification-sender",
+  "version": "1.0.0",
+  "description": "Sends push notifications from Supabase to Firebase",
+  "main": "notification-sender.js",
+  "scripts": {
+    "start": "node notification-sender.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "firebase-admin": "^12.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
