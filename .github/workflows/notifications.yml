@@ -2,7 +2,7 @@ name: Check Notifications
 
 on:
   schedule:
-    - cron: '*/1 * * * *'  # Every 1 minute
+    - cron: '*/5 * * * *'  # Every 5 minutes (GitHub recommended minimum)
   workflow_dispatch:  # Allow manual trigger
 
 jobs:

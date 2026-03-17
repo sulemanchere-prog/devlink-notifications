@@ -92,13 +92,10 @@ async function processNotifications() {
   console.log(`\n[${new Date().toISOString()}] Starting notification check...`);
   
   try {
-    // Get notifications that haven't been sent (created in last 5 minutes)
-    const fiveMinutesAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
-    
+    // Get ALL notifications that haven't been sent (not time-limited)
     const { data: notifications, error } = await supabase
       .from('notifications')
       .select('id, recipient_id, title, message, type, created_at')
-      .gte('created_at', fiveMinutesAgo)
       .eq('is_push_sent', false)
       .limit(50);
 
