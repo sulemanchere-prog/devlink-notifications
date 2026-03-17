@@ -92,12 +92,13 @@ async function processNotifications() {
   console.log(`\n[${new Date().toISOString()}] Starting notification check...`);
   
   try {
-    // Get ALL notifications that haven't been sent (not time-limited)
+    // Get only the last 10 unsent notifications (most recent first)
     const { data: notifications, error } = await supabase
       .from('notifications')
       .select('id, recipient_id, title, message, type, created_at')
       .eq('is_push_sent', false)
-      .limit(50);
+      .order('created_at', { ascending: false })
+      .limit(10);
 
     if (error) {
       console.error('[ERROR] Failed to fetch notifications:', error.message);
