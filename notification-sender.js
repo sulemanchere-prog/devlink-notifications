@@ -92,13 +92,13 @@ async function processNotifications() {
   console.log(`\n[${new Date().toISOString()}] Starting notification check...`);
   
   try {
-    // Get only the last 10 unsent notifications (most recent first)
+    // Get ALL unsent notifications (up to 1000) - handles all users in one batch
     const { data: notifications, error } = await supabase
       .from('notifications')
       .select('id, recipient_id, title, message, type, created_at')
       .eq('is_push_sent', false)
-      .order('created_at', { ascending: false })
-      .limit(10);
+      .order('created_at', { ascending: true })
+      .limit(1000);
 
     if (error) {
       console.error('[ERROR] Failed to fetch notifications:', error.message);
